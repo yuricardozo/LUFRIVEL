@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lufrivel Auto Center – Lucas do Rio Verde, MT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@500;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── VARIAVEIS ─────────────────────────────────────────────── */
+    :root {
+      --blue:     #0A1F5C;
+      --blue-mid: #1040A0;
+      --blue-lt:  #1A56CC;
+      --yellow:   #F5C300;
+      --yellow-lt:#FFD740;
+      --white:    #FFFFFF;
+      --gray-lt:  #F4F6FA;
+      --gray:     #9AA3B2;
+      --dark:     #07122E;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: var(--white); color: var(--dark); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--yellow); border-radius: 3px; }
+
+    /* ── ANIMACOES ─────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,.45); }
+      50%       { box-shadow: 0 6px 40px rgba(37,211,102,.80); }
+    }
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── NAVBAR ────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw; height: 72px;
+      background: rgba(7,18,46,0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid var(--yellow);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo-icon {
+      width: 42px; height: 42px; background: var(--yellow);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px;
+      flex-shrink: 0;
+    }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    #nav-nome { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; color: var(--yellow); }
+    #nav-sub  { font-size: 10px; letter-spacing: 3px; color: var(--gray); text-transform: uppercase; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,.75); transition: color .2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: var(--yellow); transform: scaleX(0); transition: transform .25s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta { background: var(--yellow) !important; color: var(--dark) !important; padding: 8px 20px; border-radius: 4px; font-weight: 900 !important; }
+    .nav-cta:hover { opacity: .9; }
+    .nav-cta::after { display: none !important; }
+    /* hamburger */
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center;
+      gap: 5px; width: 38px; height: 38px;
+      background: none; border: 1px solid rgba(255,255,255,.2); border-radius: 6px;
+      cursor: pointer; padding: 6px;
+    }
+    .nav-hamburger span { display: block; width: 100%; height: 2px; background: var(--white); border-radius: 2px; transition: transform .3s, opacity .3s; }
+    nav.nav-open .nav-hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    nav.nav-open .nav-hamburger span:nth-child(2) { opacity: 0; }
+    nav.nav-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── HERO ──────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(7,18,46,.96) 0%, rgba(10,31,92,.88) 55%, rgba(245,195,0,.08) 100%),
+        url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1800&q=80') center/cover no-repeat;
+      display: flex; align-items: center;
+      padding: 120px 6vw 80px;
+      position: relative; overflow: hidden;
+    }
+    #hero::after {
+      content: ''; position: absolute; top: 0; right: 32%;
+      width: 2px; height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(245,195,0,.3), transparent);
+      pointer-events: none;
+    }
+    .hero-content { max-width: 620px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(245,195,0,.12); border: 1px solid rgba(245,195,0,.35);
+      border-radius: 100px; padding: 6px 18px;
+      font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--yellow); margin-bottom: 28px;
+      animation: fadeUp .7s ease both;
+    }
+    #hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 9vw, 108px); line-height: .92;
+      color: var(--white); letter-spacing: 2px;
+      animation: fadeUp .7s .15s ease both;
+    }
+    #hero h1 em { font-style: normal; color: var(--yellow); display: block; }
+    .hero-sub {
+      margin-top: 22px; font-size: 18px; line-height: 1.7;
+      color: rgba(255,255,255,.68); max-width: 500px;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .hero-actions {
+      margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeUp .7s .45s ease both;
+    }
+    /* stats: fluxo normal, nao absolute */
+    .hero-stats {
+      display: flex; gap: 48px; flex-wrap: wrap;
+      margin-top: 52px;
+      animation: fadeUp .7s .6s ease both;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat strong { font-family: 'Bebas Neue', sans-serif; font-size: 44px; line-height: 1; color: var(--yellow); }
+    .stat span   { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.5); margin-top: 2px; }
+
+    /* ── BOTOES ─────────────────────────────────────────────────── */
+    .btn-primary {
+      background: var(--yellow); color: var(--dark);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 15px; letter-spacing: 2px;
+      text-transform: uppercase; padding: 15px 34px; border-radius: 4px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 24px rgba(245,195,0,.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,195,0,.5); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,.35); color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 2px;
+      text-transform: uppercase; padding: 13px 30px; border-radius: 4px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 10px;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    /* ── SECAO GENERICA ─────────────────────────────────────────── */
+    section { padding: 88px 6vw; }
+    .section-tag {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--blue-lt);
+      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    }
+    .section-tag::before { content: ''; width: 24px; height: 3px; background: var(--yellow); display: inline-block; flex-shrink: 0; }
+    h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 58px); letter-spacing: 1.5px; line-height: 1.1; }
+    .h2-alt { color: var(--yellow); }
+
+    /* ── SOBRE ─────────────────────────────────────────────────── */
+    #sobre {
+      background: var(--gray-lt);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
+    }
+    /* Imagem com borda decorativa via pseudo-elemento (sem z-index negativo) */
+    .about-img-wrap {
+      position: relative;
+      padding: 0 24px 24px 0;  /* espaco para a borda decorativa */
+    }
+    .about-img-wrap::before {
+      content: '';
+      position: absolute; bottom: 0; right: 0;
+      width: 58%; height: 58%;
+      border: 4px solid var(--yellow); border-radius: 8px;
+      pointer-events: none;
+      /* z-index nao negativo: aparece sobre o fundo da secao */
+    }
+    .about-img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+      border-radius: 8px; display: block;
+      position: relative; /* cria contexto de empilhamento acima do ::before */
+    }
+    .about-badge {
+      position: absolute; top: -18px; left: -10px;
+      background: var(--yellow); color: var(--dark);
+      width: 88px; height: 88px; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif; text-align: center; line-height: 1.1;
+      box-shadow: 0 8px 24px rgba(245,195,0,.4);
+      z-index: 2;   /* acima da imagem e do ::before */
+    }
+    .about-badge strong { font-size: 28px; }
+    .about-badge span   { font-size: 9px; letter-spacing: 1px; }
+    .about-text h2 { margin-bottom: 20px; }
+    #sobre-textos p { font-size: 17px; line-height: 1.8; color: #444; margin-bottom: 14px; }
+    .about-features { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .feature-item   { display: flex; align-items: flex-start; gap: 12px; }
+    .feature-icon   {
+      width: 40px; height: 40px; min-width: 40px;
+      background: var(--blue); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .feature-item strong { font-size: 14px; color: var(--dark); display: block; margin-bottom: 3px; }
+    .feature-item p      { font-size: 13px; color: #666; line-height: 1.5; }
+
+    /* ── HORARIO ────────────────────────────────────────────────── */
+    #horario {
+      background: var(--blue); padding: 52px 6vw;
+      display: flex; align-items: flex-start; gap: 48px; flex-wrap: wrap;
+    }
+    .hours-title {
+      font-family: 'Bebas Neue', sans-serif; font-size: 38px;
+      color: var(--white); letter-spacing: 2px; line-height: 1; flex-shrink: 0;
+    }
+    .hours-title span { color: var(--yellow); }
+    .hours-grid { display: flex; gap: 16px; flex-wrap: wrap; flex: 1; align-items: stretch; }
+    .hour-card {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(245,195,0,.18);
+      border-radius: 10px; padding: 20px 24px; flex: 1; min-width: 150px;
+      position: relative; overflow: hidden;
+    }
+    .hour-card.closed { opacity: .55; }
+    .hour-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--yellow); }
+    .hour-card .day  {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 8px;
+    }
+    .hour-card .time { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--white); line-height: 1.4; }
+    .hour-card.closed .time { color: var(--gray); font-size: 18px; }
+
+    /* ── SERVICOS ───────────────────────────────────────────────── */
+    #servicos { background: var(--dark); }
+    #servicos .section-tag { color: var(--yellow-lt); }
+    .serv-title { color: var(--white); margin-bottom: 44px; margin-top: 8px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .service-card {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 10px; padding: 18px 16px;
+      display: flex; align-items: flex-start; gap: 12px;
+      transition: background .25s, border-color .25s, transform .22s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      height: 2px; width: 0; background: var(--yellow); transition: width .3s;
+    }
+    .service-card:hover { background: rgba(245,195,0,.06); border-color: rgba(245,195,0,.3); transform: translateY(-3px); }
+    .service-card:hover::after { width: 100%; }
+    .service-icon { font-size: 22px; min-width: 28px; line-height: 1.2; flex-shrink: 0; }
+    .service-name { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.85); line-height: 1.4; }
+
+    /* ── GALERIA ────────────────────────────────────────────────── */
+    #galeria { background: var(--gray-lt); }
+    #galeria h2 { margin-bottom: 32px; margin-top: 8px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+    }
+    .gallery-item { border-radius: 8px; overflow: hidden; position: relative; height: 236px; }
+    /* item destaque (primeiro): ocupa 2 linhas */
+    .gallery-item.gallery-featured {
+      grid-row: span 2;
+      height: auto; min-height: 484px;  /* 2 x 236px + gap */
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; display: block; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,31,92,.4), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ── FAQ ───────────────────────────────────────────────────── */
+    #faq { background: var(--white); display: grid; grid-template-columns: 1fr 2fr; gap: 72px; align-items: start; }
+    .faq-left h2 { margin-bottom: 16px; }
+    .faq-left > p { font-size: 16px; color: #555; line-height: 1.7; }
+    .faq-left .btn-primary { margin-top: 28px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { border: 1px solid #e5e8ef; border-radius: 10px; overflow: hidden; }
+    .faq-q {
+      width: 100%; background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 18px 22px;
+      font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 15px; color: var(--dark);
+      text-align: left; transition: background .2s;
+    }
+    .faq-q:hover { background: var(--gray-lt); }
+    .faq-q .icon {
+      width: 28px; height: 28px; min-width: 28px; border-radius: 50%;
+      background: var(--blue); color: var(--yellow);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 700; transition: transform .3s, background .2s;
+    }
+    .faq-item.open .faq-q .icon { transform: rotate(45deg); background: var(--yellow); color: var(--dark); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-a-inner { padding: 0 22px 18px; font-size: 15px; color: #555; line-height: 1.7; }
+    .faq-item.open .faq-a { max-height: 260px; }
+
+    /* ── CONTATO ────────────────────────────────────────────────── */
+    #contato { background: var(--blue); }
+    #contato .section-tag { color: var(--yellow); }
+    #contato h2 { color: var(--white); margin-bottom: 44px; margin-top: 8px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 22px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 16px; }
+    .c-icon {
+      width: 50px; height: 50px; min-width: 50px;
+      background: rgba(245,195,0,.1); border: 1px solid rgba(245,195,0,.25);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px;
+    }
+    .c-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--yellow); margin-bottom: 4px; }
+    .c-value  { font-size: 15px; color: rgba(255,255,255,.82); line-height: 1.6; }
+    .c-value a { color: inherit; text-decoration: none; }
+    .c-value a:hover { color: var(--yellow); }
+    .social-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    .social-btn {
+      display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 8px;
+      text-decoration: none; font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase;
+      transition: transform .2s, opacity .2s;
+    }
+    .social-btn:hover { transform: translateY(-2px); opacity: .9; }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
+    .map-wrap { border-radius: 12px; overflow: hidden; box-shadow: 0 20px 56px rgba(0,0,0,.3); height: 380px; }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ── FOOTER ─────────────────────────────────────────────────── */
+    footer {
+      background: var(--dark); padding: 36px 6vw;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      border-top: 2px solid rgba(245,195,0,.15);
+    }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; }
+    #footer-nome   { font-size: 22px; letter-spacing: 3px; color: var(--yellow); display: block; }
+    #footer-cidade { font-size: 11px; letter-spacing: 2px; color: var(--gray); display: block; margin-top: 2px; }
+    .footer-copy   { font-size: 13px; color: var(--gray); }
+
+    /* ── BOTAO FLUTUANTE WHATSAPP ───────────────────────────────── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 900;
+      width: 60px; height: 60px; background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 28px;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    /* ── RESPONSIVO ─────────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      /* Navbar mobile */
+      .nav-links {
+        display: none; flex-direction: column; position: fixed;
+        top: 72px; left: 0; right: 0; bottom: 0;
+        background: rgba(7,18,46,.98); padding: 28px 6vw 32px; gap: 4px;
+        overflow-y: auto;
+      }
+      nav.nav-open .nav-links { display: flex; }
+      .nav-hamburger { display: flex; }
+      .nav-links li { border-bottom: 1px solid rgba(255,255,255,.06); }
+      .nav-links a { padding: 14px 0; display: block; font-size: 16px; }
+      .nav-links a::after { display: none; }
+      /* Sobre */
+      #sobre { grid-template-columns: 1fr; gap: 48px; }
+      .about-img-wrap { order: -1; max-width: 540px; margin: 0 auto; width: 100%; }
+      .about-features { grid-template-columns: 1fr 1fr; }
+      /* Horario */
+      #horario { flex-direction: column; gap: 24px; }
+      .hours-grid { width: 100%; }
+      /* Galeria */
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item.gallery-featured { grid-column: span 2; grid-row: span 1; min-height: 260px; height: 260px; }
+      .gallery-item { height: 200px; }
+      /* FAQ */
+      #faq { grid-template-columns: 1fr; gap: 36px; }
+      /* Contato */
+      .contact-grid { grid-template-columns: 1fr; }
+      /* Hero */
+      .hero-stats { gap: 28px; }
+    }
+    @media (max-width: 560px) {
+      section { padding: 64px 6vw; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; text-align: center; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item.gallery-featured { grid-column: span 1; height: 240px; min-height: 240px; }
+      .gallery-item { height: 200px; }
+      .about-features { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+      .stat strong { font-size: 36px; }
+      footer { flex-direction: column; text-align: center; gap: 12px; }
+      .social-row { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ══════════════════════════════════════════════════ -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">🔧</div>
+    <div class="nav-logo-text">
+      <span id="nav-nome"></span>
+      <span id="nav-sub"></span>
+    </div>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#sobre"    onclick="closeNav()">Sobre</a></li>
+    <li><a href="#servicos" onclick="closeNav()">Serviços</a></li>
+    <li><a href="#galeria"  onclick="closeNav()">Galeria</a></li>
+    <li><a href="#faq"      onclick="closeNav()">Dúvidas</a></li>
+    <li><a href="#contato"  class="nav-cta" onclick="closeNav()">Fale Conosco</a></li>
+  </ul>
+  <button class="nav-hamburger" id="nav-hamburger" onclick="toggleNav()" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══ HERO ════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-content">
+    <div id="hero-badge" class="hero-badge"></div>
+    <h1 id="hero-titulo"></h1>
+    <p  id="hero-sub"    class="hero-sub"></p>
+    <div class="hero-actions">
+      <a id="hero-wa" href="#" target="_blank" class="btn-primary">💬 Agendar via WhatsApp</a>
+      <a href="#servicos" class="btn-outline">Ver serviços →</a>
+    </div>
+    <div id="hero-stats" class="hero-stats"></div>
+  </div>
+</section>
+
+<!-- ═══ SOBRE ════════════════════════════════════════════════════ -->
+<section id="sobre">
+  <div class="about-img-wrap reveal">
+    <img id="sobre-img" class="about-img" src="" alt=""/>
+    <div class="about-badge">
+      <strong id="sobre-badge-num"></strong>
+      <span   id="sobre-badge-txt"></span>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <p class="section-tag">Quem Somos</p>
+    <h2 id="sobre-titulo"></h2>
+    <div id="sobre-textos"></div>
+    <div id="sobre-features" class="about-features"></div>
+  </div>
+</section>
+
+<!-- ═══ HORÁRIO ══════════════════════════════════════════════════ -->
+<div id="horario" class="reveal">
+  <div class="hours-title">Nosso<br><span>Horário</span></div>
+  <div id="horarios-list" class="hours-grid"></div>
+</div>
+
+<!-- ═══ SERVIÇOS ════════════════════════════════════════════════ -->
+<section id="servicos">
+  <p  class="section-tag reveal">O que fazemos</p>
+  <h2 class="serv-title reveal">Serviços <span class="h2-alt">completos</span><br>para seu veículo.</h2>
+  <div id="servicos-grid" class="services-grid"></div>
+</section>
+
+<!-- ═══ GALERIA ════════════════════════════════════════════════ -->
+<section id="galeria">
+  <p  class="section-tag reveal">Galeria</p>
+  <h2 class="reveal">Nossa <span class="h2-alt">estrutura</span></h2>
+  <div id="galeria-grid" class="gallery-grid"></div>
+</section>
+
+<!-- ═══ FAQ ════════════════════════════════════════════════════ -->
+<section id="faq">
+  <div class="faq-left reveal">
+    <p class="section-tag">Dúvidas</p>
+    <h2>Perguntas <span class="h2-alt">frequentes</span></h2>
+    <p>Tem dúvidas sobre nossos serviços? Veja abaixo as respostas mais comuns ou fale diretamente com a gente.</p>
+    <a id="faq-wa" href="#" target="_blank" class="btn-primary">💬 Perguntar no WhatsApp</a>
+  </div>
+  <div id="faq-list" class="faq-list reveal"></div>
+</section>
+
+<!-- ═══ CONTATO ═════════════════════════════════════════════════ -->
+<section id="contato">
+  <p  class="section-tag reveal">Localização &amp; Contato</p>
+  <h2 class="reveal">Venha nos <span class="h2-alt">visitar!</span></h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="c-icon">📍</div>
+        <div>
+          <div class="c-label">Endereço</div>
+          <div id="c-endereco" class="c-value"></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">📞</div>
+        <div>
+          <div class="c-label">WhatsApp</div>
+          <div id="c-whatsapp" class="c-value"></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">⏰</div>
+        <div>
+          <div class="c-label">Horário</div>
+          <div id="c-horario" class="c-value"></div>
+        </div>
+      </div>
+      <div class="social-row">
+        <a id="social-wa" href="#" target="_blank" class="social-btn btn-wa">💬 WhatsApp</a>
+        <a id="social-ig" href="#" target="_blank" class="social-btn btn-ig">📸 <span id="ig-label">Instagram</span></a>
+      </div>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe id="mapa-iframe" src="" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Mapa Lufrivel Auto Center"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ══════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">
+    <span id="footer-nome"></span>
+    <span id="footer-cidade"></span>
+  </div>
+  <div class="footer-copy">© 2025 Lufrivel Auto Center · Todos os direitos reservados</div>
+</footer>
+
+<!-- ═══ BOTAO WA FLUTUANTE ══════════════════════════════════════ -->
+<a id="wa-float" href="#" target="_blank" class="wa-float" title="Fale conosco no WhatsApp">💬</a>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCRIPTS
+     1) conteudo.js  → painel de controle (todos os textos/fotos)
+     2) script inline → renderizador (não precisa ser editado)
+     ═══════════════════════════════════════════════════════════════ -->
+<script src="conteudo.js"></script>
+<script>
+  /* ─── Helpers ─────────────────────────────────────────── */
+  function $id(id)        { return document.getElementById(id); }
+  function set(id, html)  { const el = $id(id); if (el) el.innerHTML = html; }
+  function href(id, url)  { const el = $id(id); if (el) el.href = url; }
+  function nl2br(str)     { return str.replace(/\n/g, '<br>'); }
+
+  /* ─── Render: Navbar ──────────────────────────────────── */
+  function renderNav() {
+    set('nav-nome', SITE.empresa.nome);
+    set('nav-sub',  SITE.empresa.subtitulo);
+  }
+
+  /* ─── Render: Hero ────────────────────────────────────── */
+  function renderHero() {
+    set('hero-badge', SITE.empresa.badge);
+    const linhas = SITE.empresa.heroLinhas;
+    const idx    = SITE.empresa.heroDestaqueIdx;
+    set('hero-titulo', linhas.map((l, i) =>
+      i === idx ? `<em>${l}</em>` : l
+    ).join('<br>'));
+    set('hero-sub', SITE.empresa.heroSub);
+    href('hero-wa', SITE.contato.whatsappLink);
+    set('hero-stats', SITE.empresa.stats.map(s =>
+      `<div class="stat"><strong>${s.numero}</strong><span>${s.label}</span></div>`
+    ).join(''));
+  }
+
+  /* ─── Render: Sobre ───────────────────────────────────── */
+  function renderSobre() {
+    const img = $id('sobre-img');
+    if (img) { img.src = SITE.sobre.imagemUrl; img.alt = SITE.sobre.imagemAlt; }
+    set('sobre-badge-num', SITE.sobre.badgeNumero);
+    set('sobre-badge-txt', nl2br(SITE.sobre.badgeTexto));
+    set('sobre-titulo',
+      `${SITE.sobre.tituloParte1}<br><span class="h2-alt">${SITE.sobre.tituloParte2}</span>`
+    );
+    set('sobre-textos', SITE.sobre.textos.map(t => `<p>${t}</p>`).join(''));
+    set('sobre-features', SITE.sobre.diferenciais.map(d => `
+      <div class="feature-item">
+        <div class="feature-icon">${d.icon}</div>
+        <div><strong>${d.titulo}</strong><p>${d.texto}</p></div>
+      </div>`).join(''));
+  }
+
+  /* ─── Render: Horários ────────────────────────────────── */
+  function renderHorarios() {
+    set('horarios-list', SITE.horarios.map(h => `
+      <div class="hour-card${h.fechado ? ' closed' : ''}">
+        <div class="day">${h.dia}</div>
+        <div class="time">${nl2br(h.horario)}</div>
+      </div>`).join(''));
+  }
+
+  /* ─── Render: Serviços ────────────────────────────────── */
+  function renderServicos() {
+    set('servicos-grid', SITE.servicos.map(s => `
+      <div class="service-card reveal">
+        <span class="service-icon">${s.icon}</span>
+        <span class="service-name">${s.nome}</span>
+      </div>`).join(''));
+  }
+
+  /* ─── Render: Galeria ─────────────────────────────────── */
+  function renderGaleria() {
+    set('galeria-grid', SITE.galeria.map((g, i) => `
+      <div class="gallery-item reveal${i === 0 ? ' gallery-featured' : ''}">
+        <img src="${g.url}" alt="${g.alt}" loading="lazy"/>
+      </div>`).join(''));
+  }
+
+  /* ─── Render: FAQ ─────────────────────────────────────── */
+  function renderFaq() {
+    set('faq-list', SITE.faq.map((f, i) => `
+      <div class="faq-item" id="faq-item-${i}">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>${f.pergunta}</span>
+          <span class="icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">${f.resposta}</div></div>
+      </div>`).join(''));
+    href('faq-wa', SITE.contato.whatsappLink);
+  }
+
+  /* ─── Render: Contato ─────────────────────────────────── */
+  function renderContato() {
+    set('c-endereco', nl2br(SITE.contato.endereco));
+    set('c-whatsapp', `<a href="${SITE.contato.whatsappLink}" target="_blank">${SITE.contato.whatsapp}</a>`);
+    set('c-horario',  SITE.horarios.map(h =>
+      `${h.dia}: <strong>${h.horario.replace(/\n/g, ' / ')}</strong>`
+    ).join('<br>'));
+    href('social-wa', SITE.contato.whatsappLink);
+    href('social-ig', SITE.contato.instagramLink);
+    set('ig-label', SITE.contato.instagram);
+    const iframe = $id('mapa-iframe');
+    if (iframe) iframe.src = SITE.contato.mapEmbedUrl;
+    set('footer-nome',   `${SITE.empresa.nome} ${SITE.empresa.subtitulo}`);
+    set('footer-cidade', SITE.empresa.cidade);
+    href('wa-float', SITE.contato.whatsappLink);
+  }
+
+  /* ─── Scroll Reveal ───────────────────────────────────── */
+  function initReveal() {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  }
+
+  /* ─── FAQ Toggle ──────────────────────────────────────── */
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!open) item.classList.add('open');
+  }
+
+  /* ─── Navbar Mobile ───────────────────────────────────── */
+  function toggleNav() { document.querySelector('nav').classList.toggle('nav-open'); }
+  function closeNav()  { document.querySelector('nav').classList.remove('nav-open'); }
+
+  /* ─── Navbar scroll ───────────────────────────────────── */
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.background =
+      window.scrollY > 60 ? 'rgba(7,18,46,1)' : 'rgba(7,18,46,0.96)';
+  });
+
+  /* ─── Inicializar ─────────────────────────────────────── */
+  function renderAll() {
+    renderNav();
+    renderHero();
+    renderSobre();
+    renderHorarios();
+    renderServicos();
+    renderGaleria();
+    renderFaq();
+    renderContato();
+    initReveal();   // deve ser chamado POR ÚLTIMO (após inserir todos os .reveal)
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
